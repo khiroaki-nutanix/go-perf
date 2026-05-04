@@ -1,0 +1,6 @@
+bin/
+*.prof
+*.test
+*.data
+testdata/
+.cursor/

@@ -1,0 +1,17 @@
+# Parca Agent configuration for the go-perf tutorial.
+#
+# This config tells Parca Agent to profile only processes whose executable
+# name matches "logserver".  Remove or comment out relabel_configs to profile
+# all processes on the host.
+#
+# Start Parca Agent with (--config-path requires a full path, not ~/):
+#   sudo ~/parca/parca-agent \
+#     --node=go-perf-tutorial \
+#     --remote-store-address=localhost:7070 \
+#     --remote-store-insecure \
+#     --config-path=/home/ubuntu/go-perf/parca/parca-agent.yaml
+
+relabel_configs:
+  - source_labels: [comm]
+    regex: logserver
+    action: keep
